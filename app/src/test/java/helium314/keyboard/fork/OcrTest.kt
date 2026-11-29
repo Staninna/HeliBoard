@@ -26,6 +26,17 @@ class OcrTest {
         assertEquals("hours\nMon 9:00", Ocr.text(page, 1, 3))
     }
 
+    @Test fun insertAddsASpaceAfterAWord() {
+        assertEquals(" Mon", Ocr.spaced("shop", "Mon"))
+    }
+
+    @Test fun insertAddsNoSpaceAtTheStartOrAfterOne() {
+        assertEquals("Mon", Ocr.spaced(null, "Mon"))
+        assertEquals("Mon", Ocr.spaced("", "Mon"))
+        assertEquals("Mon", Ocr.spaced("shop ", "Mon"))
+        assertEquals("Mon", Ocr.spaced("shop\n", "Mon"))
+    }
+
     @Test fun aBackwardsDragGivesTheSameText() {
         assertEquals(Ocr.text(page, 1, 4), Ocr.text(page, 4, 1))
     }

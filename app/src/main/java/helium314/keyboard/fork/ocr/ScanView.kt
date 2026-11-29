@@ -276,8 +276,9 @@ class ScanView(context: Context) : FrameLayout(context) {
     private fun onInsert() {
         val text = words.text.takeIf { it.isNotEmpty() } ?: return
         val listener = KeyboardSwitcher.getInstance().wrapperView?.keyboardActionListener ?: return
+        val before = helium314.keyboard.fork.ai.ForkAi.inputConnection?.getTextBeforeCursor(1, 0)
         ForkPanels.close()
-        listener.onTextInput(text) // through the keyboard, so a word being typed is finished, not replaced
+        listener.onTextInput(Ocr.spaced(before, text)) // through the keyboard, so a word being typed is finished, not replaced
     }
 
     private fun onCopy() {

@@ -85,6 +85,10 @@ object Ocr {
         return out.toString()
     }
 
+    /** [text] as it goes in after [before], the text left of the cursor: with a space in front, unless the cursor is at the start or after a space. */
+    fun spaced(before: CharSequence?, text: String): String =
+        if (before.isNullOrEmpty() || before.last().isWhitespace() || text.firstOrNull()?.isWhitespace() != false) text else " $text"
+
     /** An asset in a direct buffer, the way LiteRT takes a model. */
     private fun asset(context: Context, name: String): ByteBuffer {
         val bytes = context.assets.open("$ASSET_DIR/$name").use { it.readBytes() }
