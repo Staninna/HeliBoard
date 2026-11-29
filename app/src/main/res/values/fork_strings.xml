@@ -165,5 +165,6 @@
     <string name="fork_scan_copy">Copy</string>
     <string name="fork_scan_copy_all">Copy all</string>
     <string name="fork_scan_retake">Retake</string>
+    <string name="fork_scan_torch">Torch</string>
     <string name="fork_scan_copied">Copied</string>
 </resources>

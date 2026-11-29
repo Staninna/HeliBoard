@@ -1,0 +1,12 @@
+onnx2tf==2.6.9
+onnxsim==0.6.5
+onnx==1.20.1
+onnxruntime
+onnx-graphsurgeon
+sng4onnx==2.0.1
+tensorflow==2.21.0
+tf-keras
+flatbuffers==25.12.19
+psutil
+ai-edge-litert==1.4.0
+numpy

@@ -1,0 +1,10 @@
+The OCR models in assets/fork_ocr (det.tflite, rec.tflite, keys.json) are PaddleOCR's PP-OCRv5
+mobile text detector and Latin text recognizer (https://github.com/PaddlePaddle/PaddleOCR), as
+published in ONNX form by RapidOCR (https://www.modelscope.cn/models/RapidAI/RapidOCR, v3.10.0).
+tools/fork-ocr-models/build.sh converts them to LiteRT at a few fixed input shapes and merges the
+shapes into one file per model; the weights are unchanged.
+
+They are licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+They run on LiteRT (https://github.com/google-ai-edge/LiteRT), also Apache License 2.0.
