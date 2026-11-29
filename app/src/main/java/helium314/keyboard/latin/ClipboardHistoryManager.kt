@@ -51,6 +51,7 @@ class ClipboardHistoryManager(
         clipboardManager = latinIME.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboardManager.addPrimaryClipChangedListener(this)
         clipboardDao = ClipboardDao.getInstance(latinIME)
+        helium314.keyboard.fork.clipboard.ClipVault.remember(latinIME) // fork: lets the database read how long older clips stay
         if (latinIME.mSettings.current.mClipboardHistoryEnabled)
             fetchPrimaryClip()
     }
@@ -148,29 +149,30 @@ class ClipboardHistoryManager(
         removeClipboardSuggestion()
     }
 
-    fun canRemove(index: Int) = clipboardDao?.isPinned(index) == false
+    fun canRemove(index: Int) = helium314.keyboard.fork.clipboard.ClipVault.entryAt(clipboardDao, index)?.isPinned == false // fork: positions skip locked clips
 
     fun removeEntry(index: Int) {
         if (canRemove(index))
-            clipboardDao?.deleteClipAt(index)
+            clipboardDao?.deleteClipAt(helium314.keyboard.fork.clipboard.ClipVault.removeAt(index)) // fork: positions skip locked clips
     }
 
     fun sortHistoryEntries() {
         clipboardDao?.sort()
+        helium314.keyboard.fork.clipboard.ClipVault.resync() // fork: the shown list follows the new order
     }
 
     // We do not want to update history while user is visualizing it, so we check retention only
     // when history is about to be shown
-    fun prepareClipboardHistory() = clipboardDao?.clearOldClips(true)
+    fun prepareClipboardHistory() = clipboardDao?.clearOldClips(true).also { helium314.keyboard.fork.clipboard.ClipVault.onPrepare(clipboardDao) } // fork: older clips start locked
 
-    fun getHistorySize() = clipboardDao?.count() ?: 0
+    fun getHistorySize() = helium314.keyboard.fork.clipboard.ClipVault.size(clipboardDao) // fork: locked clips aren't shown
 
-    fun getHistoryEntry(position: Int) = clipboardDao?.getAt(position)
+    fun getHistoryEntry(position: Int) = helium314.keyboard.fork.clipboard.ClipVault.entryAt(clipboardDao, position) // fork: positions skip locked clips
 
     fun getHistoryEntryContent(id: Long) = clipboardDao?.get(id)
 
     fun setHistoryChangeListener(listener: ClipboardDao.Listener?) {
-        clipboardDao?.listener = listener
+        clipboardDao?.listener = helium314.keyboard.fork.clipboard.ClipVault.wrap(listener) // fork: database positions turn into shown positions
     }
 
     private fun isClipSensitive(inputType: Int): Boolean {

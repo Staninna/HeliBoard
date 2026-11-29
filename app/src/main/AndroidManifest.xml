@@ -17,6 +17,7 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
          on 127.0.0.1, translate with the user's LibreTranslate server, GIF search with KLIPY -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" /> <!-- fork: Scan text, only while its panel is open -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" /> <!-- fork: unlock older clipboard clips -->
     <uses-feature android:name="android.hardware.camera" android:required="false" /> <!-- fork: the keyboard works without one -->
     <!-- fork: "rewrite ready" notification, asked for in the Local AI settings -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -152,6 +153,11 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
         <activity android:name="helium314.keyboard.fork.ocr.ScanPermissionActivity" android:exported="false"
             android:theme="@style/TransparentActivityTheme" android:excludeFromRecents="true" android:taskAffinity=""
             android:noHistory="true"/>
+
+        <!-- fork: shows the fingerprint prompt for older clipboard clips, see fork/clipboard/UnlockActivity.kt -->
+        <activity android:name="helium314.keyboard.fork.clipboard.UnlockActivity" android:exported="false"
+            android:theme="@style/TransparentActivityTheme" android:excludeFromRecents="true" android:taskAffinity=""
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"/>
     </application>
 
     <queries>

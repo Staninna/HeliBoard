@@ -196,7 +196,7 @@ class ClipboardDao private constructor(private val db: Database) {
         lastClearOldClips = SystemClock.elapsedRealtime()
         val retentionTime = Settings.getValues()?.mClipboardHistoryRetentionTime ?: 121L
         if (retentionTime > 120) return
-        val minTime = System.currentTimeMillis() - retentionTime * 60 * 1000L
+        val minTime = helium314.keyboard.fork.clipboard.ClipVault.deleteBefore(retentionTime) // fork: older clips wait behind the fingerprint for a few days
         val toRemove = cache.filter { it.timeStamp < minTime && !it.isPinned }
         delete(toRemove)
     }
