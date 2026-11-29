@@ -125,6 +125,8 @@ dependencies {
     // kotlin
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
 
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0") // fork: offline OCR for Scan text
+
     // compose
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation(platform("androidx.compose:compose-bom:2026.11.01")) // fork: minSdk 31 allows current versions

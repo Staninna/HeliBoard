@@ -28,6 +28,7 @@ object ForkKeys {
             KeyCode.FORK_REWRITE -> helium314.keyboard.fork.ai.ForkAi.openRewrite()
             KeyCode.FORK_TRANSLATE -> ForkPanels.showTranslate()
             KeyCode.FORK_GIFS -> ForkPanels.showGifs()
+            KeyCode.FORK_SCAN_TEXT -> helium314.keyboard.fork.ocr.ScanText.start()
             KeyCode.FORK_RESIZE -> ForkPanels.showResize()
             KeyCode.FORK_SELECT_MODE -> setSelectMode(!selectMode)
             KeyCode.FORK_KAOMOJI_TAB -> ForkEmoji.showKaomoji(true)

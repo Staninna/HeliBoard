@@ -161,6 +161,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.REWRITE -> R.drawable.ic_fork_rewrite // fork
                     ToolbarKey.TRANSLATE -> R.drawable.ic_fork_translate // fork
                     ToolbarKey.GIF -> R.drawable.ic_fork_gif // fork
+                    ToolbarKey.SCAN_TEXT -> R.drawable.ic_fork_scan_text // fork
                 })
             }
         } }
@@ -229,6 +230,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.REWRITE -> R.drawable.ic_fork_rewrite // fork
                     ToolbarKey.TRANSLATE -> R.drawable.ic_fork_translate // fork
                     ToolbarKey.GIF -> R.drawable.ic_fork_gif // fork
+                    ToolbarKey.SCAN_TEXT -> R.drawable.ic_fork_scan_text // fork
                 })
             }
         } }
@@ -297,6 +299,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.REWRITE -> R.drawable.ic_fork_rewrite // fork
                     ToolbarKey.TRANSLATE -> R.drawable.ic_fork_translate // fork
                     ToolbarKey.GIF -> R.drawable.ic_fork_gif // fork
+                    ToolbarKey.SCAN_TEXT -> R.drawable.ic_fork_scan_text // fork
                 })
             }
         } }

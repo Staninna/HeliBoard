@@ -145,6 +145,11 @@ SPDX-License-Identifier: Apache-2.0 AND GPL-3.0-only
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/fork_gif_provider_path"/>
         </provider>
+
+        <!-- fork: Scan text, a camera photo read into text, see fork/ocr/ScanTextActivity.kt -->
+        <activity android:name="helium314.keyboard.fork.ocr.ScanTextActivity" android:exported="false"
+            android:theme="@style/platformActivityTheme" android:excludeFromRecents="true" android:taskAffinity=""
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"/>
     </application>
 
     <queries>

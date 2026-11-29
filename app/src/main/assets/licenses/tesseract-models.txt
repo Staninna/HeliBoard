@@ -1,0 +1,9 @@
+The OCR models in assets/fork_tessdata (eng.traineddata, nld.traineddata) come from
+tessdata_fast (https://github.com/tesseract-ocr/tessdata_fast), commit
+87416418657359cb625c412a48b6e1d6d41c29bd, unchanged.
+
+They are licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+The Tesseract engine itself comes in through Tesseract4Android
+(https://github.com/adaptech-cz/Tesseract4Android), also Apache License 2.0.
