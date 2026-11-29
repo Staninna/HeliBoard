@@ -45,7 +45,6 @@ object ForkAi {
         clearChip()
         ime.get()?.let { RewriteSession.onKeyboardShown(it, info) }
         ime.get()?.let { helium314.keyboard.fork.ScreenshotSuggestion.onShown(it, info) }
-        ime.get()?.let { helium314.keyboard.fork.ocr.ScanText.onShown(it, info) }
     }
 
     @JvmStatic

@@ -6,19 +6,26 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class OcrTest {
-    @Test fun tidyTrimsLinesAndEnds() {
-        assertEquals("Opening hours\nMon 9:00", Ocr.tidy("\n  Opening hours  \n Mon 9:00 \n\n"))
+    private fun word(text: String, line: Int) = Ocr.Word(text, line, 0, 0, 0, 0)
+    private val page = listOf(word("Opening", 0), word("hours", 0), word("Mon", 1), word("9:00", 1), word("17:00", 1))
+
+    @Test fun joinsWordsOnALineWithSpaces() {
+        assertEquals("Opening hours", Ocr.text(page, 0, 1))
     }
 
-    @Test fun tidyKeepsOneBlankLineBetweenParagraphs() {
-        assertEquals("one\n\ntwo", Ocr.tidy("one\n \n\n  \ntwo"))
+    @Test fun breaksTheLineBetweenLines() {
+        assertEquals("hours\nMon 9:00", Ocr.text(page, 1, 3))
     }
 
-    @Test fun tidyKeepsLineBreaksInsideAParagraph() {
-        assertEquals("Main Street 1\n1234 AB Utrecht", Ocr.tidy("Main Street 1\n1234 AB Utrecht\n"))
+    @Test fun aBackwardsDragGivesTheSameText() {
+        assertEquals(Ocr.text(page, 1, 4), Ocr.text(page, 4, 1))
     }
 
-    @Test fun tidyOfNothingIsEmpty() {
-        assertEquals("", Ocr.tidy(" \n \n"))
+    @Test fun oneWord() {
+        assertEquals("9:00", Ocr.text(page, 3, 3))
+    }
+
+    @Test fun nothingReadIsEmpty() {
+        assertEquals("", Ocr.text(emptyList(), 0, 0))
     }
 }

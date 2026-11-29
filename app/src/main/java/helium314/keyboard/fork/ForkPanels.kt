@@ -42,6 +42,15 @@ object ForkPanels {
     private var strip: SuggestionStripView? = null
     private var toolbarWasVisible = false
     private var reopenResize = false
+    /**
+     * When the camera was just allowed. The keyboard reloads on the way back, more than once (the
+     * shift state follows the field), and Scan text opens again after each reload for a few seconds.
+     */
+    private var cameraAllowedAt = 0L
+
+    fun onCameraAllowed() {
+        cameraAllowedAt = android.os.SystemClock.elapsedRealtime()
+    }
 
     val isToolsGridOpen get() = overlay is ToolsGridView
     val isOpen get() = overlay != null
@@ -55,6 +64,13 @@ object ForkPanels {
     fun showTranslate() {
         val context = KeyboardSwitcher.getInstance().wrapperView?.context ?: return
         show(helium314.keyboard.fork.online.TranslateView(context), context.getString(R.string.translate))
+    }
+
+    private const val REOPEN_SCAN_MS = 3000L
+
+    fun showScan() {
+        val context = KeyboardSwitcher.getInstance().wrapperView?.context ?: return
+        show(helium314.keyboard.fork.ocr.ScanView(context), context.getString(R.string.scan_text))
     }
 
     fun showGifs(query: String = "") {
@@ -98,9 +114,13 @@ object ForkPanels {
     @JvmStatic
     fun onKeyboardSwitch() {
         removeOverlay()
+        val keyboard = KeyboardSwitcher.getInstance().visibleKeyboardView ?: return
+        if (android.os.SystemClock.elapsedRealtime() - cameraAllowedAt < REOPEN_SCAN_MS) {
+            keyboard.post { keyboard.doOnLayout { if (overlay == null) showScan() } }
+            return
+        }
         if (!helium314.keyboard.fork.ai.RewriteSession.isActive) return
         // the field's editor info only arrives after this reload, so which field it is gets checked later
-        val keyboard = KeyboardSwitcher.getInstance().visibleKeyboardView ?: return
         keyboard.post { keyboard.doOnLayout { reopenRewrite() } }
     }
 

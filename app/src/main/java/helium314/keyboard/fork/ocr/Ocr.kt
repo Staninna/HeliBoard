@@ -3,13 +3,10 @@ package helium314.keyboard.fork.ocr
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.ImageDecoder
 import com.googlecode.tesseract.android.TessBaseAPI
 import helium314.keyboard.latin.BuildConfig
 import java.io.File
 import java.io.IOException
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 /**
  * Fork: reads text from a photo with Tesseract, on the phone. Nothing leaves it, so there is no
@@ -18,37 +15,48 @@ import kotlin.math.roundToInt
 object Ocr {
     private const val ASSET_DIR = "fork_tessdata"
     private const val LANGUAGES = "eng+nld"
-    /** Long side of the image Tesseract gets: enough for small print, quick to read. */
-    private const val MAX_SIDE = 2400
+    /** Below this Tesseract is mostly reading texture, not text. */
+    private const val MIN_CONFIDENCE = 40f
 
-    /** Reads the text in [image]. Slow, call off the main thread. */
-    fun read(context: Context, image: File): String {
-        val bitmap = decode(image)
+    /** One word and where it sits in the image, in pixels. [line] counts up through the page in reading order. */
+    class Word(val text: String, val line: Int, val left: Int, val top: Int, val right: Int, val bottom: Int)
+
+    /** Reads the words in [image], in reading order. Slow, call off the main thread. */
+    fun read(context: Context, image: Bitmap): List<Word> {
         val api = TessBaseAPI()
         try {
             if (!api.init(dataPath(context), LANGUAGES)) throw IOException("Tesseract didn't start")
-            api.setImage(bitmap)
-            return tidy(api.utF8Text.orEmpty())
+            api.setImage(image)
+            api.getUTF8Text() // runs the recognition the iterator walks
+            val words = mutableListOf<Word>()
+            val iterator = api.resultIterator ?: return words
+            var line = -1
+            iterator.begin()
+            do {
+                if (iterator.isAtBeginningOf(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE)) line++
+                val text = iterator.getUTF8Text(TessBaseAPI.PageIteratorLevel.RIL_WORD)?.trim()
+                if (text.isNullOrEmpty() || iterator.confidence(TessBaseAPI.PageIteratorLevel.RIL_WORD) < MIN_CONFIDENCE) continue
+                val box = iterator.getBoundingRect(TessBaseAPI.PageIteratorLevel.RIL_WORD)
+                words += Word(text, line, box.left, box.top, box.right, box.bottom)
+            } while (iterator.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
+            iterator.delete()
+            return words
         } finally {
             api.recycle()
-            bitmap.recycle()
         }
     }
 
-    /** Trims each line, drops blank lines at both ends, and keeps at most one blank line between paragraphs. */
-    fun tidy(text: String): String =
-        text.lines().map { it.trim() }.joinToString("\n").replace(Regex("\n{3,}"), "\n\n").trim()
-
-    /** Upright (ImageDecoder applies the EXIF rotation) and at most [MAX_SIDE] pixels long. */
-    private fun decode(image: File): Bitmap =
-        ImageDecoder.decodeBitmap(ImageDecoder.createSource(image)) { decoder, info, _ ->
-            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE // Tesseract reads the pixels directly
-            val side = max(info.size.width, info.size.height)
-            if (side > MAX_SIDE) {
-                val scale = MAX_SIDE.toFloat() / side
-                decoder.setTargetSize((info.size.width * scale).roundToInt(), (info.size.height * scale).roundToInt())
-            }
+    /** The words from [from] to [to], in either order: a space within a line, a line break between lines. */
+    fun text(words: List<Word>, from: Int, to: Int): String {
+        if (words.isEmpty()) return ""
+        val start = minOf(from, to).coerceIn(words.indices)
+        val end = maxOf(from, to).coerceIn(words.indices)
+        val out = StringBuilder(words[start].text)
+        for (i in start + 1..end) {
+            out.append(if (words[i].line == words[i - 1].line) ' ' else '\n').append(words[i].text)
         }
+        return out.toString()
+    }
 
     /**
      * Tesseract reads its models from files, so they are copied out of the APK once per app version.

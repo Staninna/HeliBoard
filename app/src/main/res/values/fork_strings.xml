@@ -152,14 +152,18 @@
     <!-- Toolbar key that reads text from a camera photo. Name must match ToolbarKey.SCAN_TEXT -->
     <string name="scan_text" tools:keep="@string/scan_text">Scan text</string>
 
-    <!-- Scan text screen -->
+    <!-- Scan text panel -->
     <string name="fork_scan_reading">Reading the text…</string>
-    <string name="fork_scan_hint">Select part of the text to take just that, or take it all.</string>
+    <string name="fork_scan_shutter">Scan</string>
     <string name="fork_scan_nothing">No text found. Try again closer, with more light.</string>
-    <string name="fork_scan_no_camera">No camera app can take a photo for the keyboard.</string>
+    <string name="fork_scan_no_camera">The keyboard can\'t open a camera.</string>
+    <string name="fork_scan_need_camera">Scan text reads what the camera sees, on your phone. The photo never leaves it.</string>
+    <string name="fork_scan_allow_camera">Allow camera</string>
     <string name="fork_scan_failed">Couldn\'t read the photo.</string>
     <string name="fork_scan_insert">Insert</string>
+    <string name="fork_scan_insert_all">Insert all</string>
     <string name="fork_scan_copy">Copy</string>
+    <string name="fork_scan_copy_all">Copy all</string>
     <string name="fork_scan_retake">Retake</string>
     <string name="fork_scan_copied">Copied</string>
 </resources>

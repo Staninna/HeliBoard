@@ -126,6 +126,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
 
     implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0") // fork: offline OCR for Scan text
+    implementation("androidx.camera:camera-camera2:1.6.2") // fork: the camera in the Scan text panel
+    implementation("androidx.camera:camera-lifecycle:1.6.2") // fork: same
+    implementation("androidx.camera:camera-view:1.6.2") // fork: same
 
     // compose
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
