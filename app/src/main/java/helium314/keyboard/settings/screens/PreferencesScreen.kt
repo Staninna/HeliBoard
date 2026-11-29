@@ -79,6 +79,7 @@ fun PreferencesScreen(
         R.string.settings_category_clipboard_history,
         Settings.PREF_ENABLE_CLIPBOARD_HISTORY,
         if (clipboardHistoryEnabled) Settings.PREF_CLIPBOARD_HISTORY_RETENTION_TIME else null,
+        helium314.keyboard.fork.clipboard.ClipVault.settingKey(prefs, clipboardHistoryEnabled), // fork: older clips behind the fingerprint
         if (clipboardHistoryEnabled) Settings.PREF_CLIPBOARD_HISTORY_PINNED_FIRST else null,
         if (clipboardHistoryEnabled) Settings.PREF_CLIPBOARD_USE_FILES else null,
         if (clipboardHistoryEnabled && prefs.getBoolean(Settings.PREF_CLIPBOARD_USE_FILES, Defaults.PREF_CLIPBOARD_USE_FILES))
@@ -187,6 +188,7 @@ fun createPreferencesSettings(context: Context) = listOf(
             range = 1f..121f,
         ) { ClipboardDao.getInstance(ctx)?.clearOldClips(true) }
     },
+    helium314.keyboard.fork.clipboard.ClipVault.setting(context), // fork: older clips behind the fingerprint
     Setting(context, Settings.PREF_CLIPBOARD_HISTORY_PINNED_FIRST, R.string.clipboard_history_pinned_first) {
         SwitchPreference(it, Defaults.PREF_CLIPBOARD_HISTORY_PINNED_FIRST)
     },

@@ -923,6 +923,7 @@ public class LatinIME extends InputMethodService implements
     @Override
     public void onWindowShown() {
         super.onWindowShown();
+        helium314.keyboard.fork.clipboard.ClipVault.onKeyboardShown(); // fork: an unlock of older clips counts once the keyboard is back
         if (isInputViewShown()) {
             mKeyboardSwitcher.onWindowShown();
             setNavigationBarColor();
@@ -934,6 +935,7 @@ public class LatinIME extends InputMethodService implements
     public void onWindowHidden() {
         super.onWindowHidden();
         Log.i(TAG, "onWindowHidden");
+        helium314.keyboard.fork.clipboard.ClipVault.onKeyboardHidden(); // fork: closing the keyboard locks older clips again
         closeMainKeyboard();
         clearNavigationBarColor();
     }

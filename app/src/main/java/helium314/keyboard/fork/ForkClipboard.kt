@@ -38,6 +38,7 @@ object ForkClipboard {
         val navBar = ViewCompat.getRootWindowInsets(panel)?.getInsets(WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
         panel.updatePadding(bottom = navBar)
         alignToKeys(panel.findViewById(R.id.clipboard_list), panel.findViewById(R.id.bottom_row_keyboard))
+        helium314.keyboard.fork.clipboard.ClipVault.attach(panel)
     }
 
     /** Gap between clip cards, -1 for upstream's. Read when a card is created. */

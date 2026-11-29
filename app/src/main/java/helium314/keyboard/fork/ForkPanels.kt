@@ -115,6 +115,11 @@ object ForkPanels {
     fun onKeyboardSwitch() {
         removeOverlay()
         val keyboard = KeyboardSwitcher.getInstance().visibleKeyboardView ?: return
+        if (helium314.keyboard.fork.clipboard.ClipVault.reopenPending()) {
+            // back from the fingerprint prompt: the clipboard opens again, unlocked or not
+            keyboard.post { helium314.keyboard.fork.clipboard.ClipVault.reopenClipboard() }
+            return
+        }
         if (android.os.SystemClock.elapsedRealtime() - cameraAllowedAt < REOPEN_SCAN_MS) {
             keyboard.post { keyboard.doOnLayout { if (overlay == null) showScan() } }
             return

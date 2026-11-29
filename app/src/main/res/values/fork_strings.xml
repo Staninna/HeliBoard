@@ -167,4 +167,36 @@
     <string name="fork_scan_retake">Retake</string>
     <string name="fork_scan_torch">Torch</string>
     <string name="fork_scan_copied">Copied</string>
+
+    <!-- Locked clipboard history: clips past the retention time wait behind the fingerprint -->
+    <!-- Setting below the clipboard history retention time -->
+    <string name="fork_clip_vault_setting">Keep older clips behind your fingerprint</string>
+    <!-- Value of that setting when it is off -->
+    <string name="fork_clip_vault_off">Off. Clips are deleted after the retention time.</string>
+    <!-- Value of that setting; %d is the number of days -->
+    <plurals name="fork_clip_vault_days">
+        <item quantity="one">Kept for %d day, unlocked with your fingerprint or screen lock</item>
+        <item quantity="other">Kept for %d days, unlocked with your fingerprint or screen lock</item>
+    </plurals>
+    <!-- Button at the bottom of the clipboard panel; %d is the number of locked clips -->
+    <plurals name="fork_clip_vault_unlock">
+        <item quantity="one">Unlock %d older clip</item>
+        <item quantity="other">Unlock %d older clips</item>
+    </plurals>
+    <!-- The same button when the phone has no screen lock to unlock with; opens the security settings -->
+    <plurals name="fork_clip_vault_needs_lock">
+        <item quantity="one">Set a screen lock to see %d older clip</item>
+        <item quantity="other">Set a screen lock to see %d older clips</item>
+    </plurals>
+    <!-- The button once older clips are shown -->
+    <string name="fork_clip_vault_lock">Lock older clips</string>
+    <!-- Title of the fingerprint prompt -->
+    <string name="fork_clip_vault_prompt_title">Unlock older clips</string>
+    <!-- Subtitle of the fingerprint prompt; %d is the number of days clips are kept -->
+    <plurals name="fork_clip_vault_prompt_subtitle">
+        <item quantity="one">Clipboard history from the last day</item>
+        <item quantity="other">Clipboard history from the last %d days</item>
+    </plurals>
+    <!-- Empty clipboard panel while older clips are locked -->
+    <string name="fork_clipboard_nothing_recent">Nothing copied recently.\nOlder clips are locked.</string>
 </resources>
