@@ -42,7 +42,17 @@ ground rules below are enough to work safely.
   and KLIPY for GIFs (`fork/online/`). The gate checks the feature toggle, the host and the scheme.
   Cleartext goes only to 127.0.0.1; GIF requests only to klipy.com. KLIPY's terms require "Search
   KLIPY" as the search placeholder and loading media straight from the URLs it returns.
-- **Test on the emulator, never on a physical phone.**
+- **Test on the emulator, never on a physical phone.** The Android agents on this laptop share one
+  emulator, `emulator-5580`. Start it only with `~/code/android-apps/emu.sh up` and never start a
+  second one or kill it. Anything that uses its screen (taps, typing, recordings, changing the IME
+  or another global setting) needs `emu.sh claim heliboard <minutes>` first and `emu.sh release
+  heliboard` after, or wrap one command in `emu.sh run heliboard -- <cmd>`. Put back any global
+  setting you change. Installing the APK, logcat and pulling files need no claim.
+- **Heavy jobs go through the shared queue:** `~/code/android-apps/heavy.sh run heliboard -- <cmd>`.
+  Heavy means any Gradle compile, test, lint or assemble, `build-signed.sh`, benchmarks, anything
+  that keeps several cores busy. It runs one job at a time across all agents, at low priority.
+  With the emulator, take the heavy slot first and the screen inside it:
+  `heavy.sh run heliboard -- emu.sh run heliboard -- <cmd>`. Keep jobs short while iterating.
 - **Verify before committing:** build the debug variant and run the unit tests. Before pushing,
   also build `:app:assembleRelease`: R8 problems only show up in the minified build.
 - **Tags:** only `-fork.<n>` tags, so they never clash with upstream's. Pushed tags stay where they
