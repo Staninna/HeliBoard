@@ -55,7 +55,9 @@ import helium314.keyboard.latin.common.ColorType
 import helium314.keyboard.latin.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.concurrent.thread
@@ -68,7 +70,8 @@ import kotlin.math.min
  * there, and the bolt turns on the torch. The shutter freezes the frame and [Ocr] reads it on the
  * phone. The words it found light up, and dragging over them selects a run of words in reading order,
  * like Lens. Insert types the selection, or all the text when nothing is selected, into the field;
- * Copy puts it on the clipboard. The camera only runs while the panel is on screen.
+ * Copy puts it on the clipboard. A QR code or barcode in the photo gets a chip of its own. The camera
+ * only runs while the panel is on screen.
  */
 @SuppressLint("ViewConstructor")
 class ScanView(context: Context) : FrameLayout(context) {
@@ -98,6 +101,14 @@ class ScanView(context: Context) : FrameLayout(context) {
     private val copy = PanelKit.pill(context, filled = false)
     private val insert = PanelKit.pill(context, filled = true)
     private val spacer = View(context)
+    /** The text of a QR code or barcode in the photo; its chip types it, a long press copies it. */
+    private var code: String? = null
+    private val codeChip = PanelKit.pill(context, filled = true, icon = R.drawable.ic_fork_qr).apply {
+        setSingleLine()
+        contentDescription = context.getString(R.string.fork_scan_code)
+        setOnClickListener { code?.let { insertText(it) } }
+        setOnLongClickListener { code?.let { copyText(it) }; true }
+    }
 
     init {
         setBackgroundColor(Settings.getValues().mColors.get(ColorType.MAIN_BACKGROUND))
@@ -111,6 +122,7 @@ class ScanView(context: Context) : FrameLayout(context) {
             addView(words, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
             addView(card, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
             addView(torch, LayoutParams(40.dp(context), 40.dp(context), Gravity.TOP or Gravity.END).apply { setMargins(0, 10.dp(context), 10.dp(context), 0) })
+            addView(codeChip, LayoutParams(LayoutParams.WRAP_CONTENT, 40.dp(context), Gravity.TOP or Gravity.START).apply { setMargins(10.dp(context), 10.dp(context), 10.dp(context), 0) })
         }
         @SuppressLint("ClickableViewAccessibility")
         preview.setOnTouchListener { _, event ->
@@ -162,6 +174,7 @@ class ScanView(context: Context) : FrameLayout(context) {
         insert.isVisible = mode == Mode.WORDS
         spacer.isVisible = mode != Mode.CAMERA // without it the shutter sits centered
         torch.isVisible = mode == Mode.CAMERA && control != null && hasTorch
+        codeChip.isVisible = mode == Mode.WORDS && code != null
     }
 
     private var hasTorch = false
@@ -184,6 +197,7 @@ class ScanView(context: Context) : FrameLayout(context) {
 
     private fun startCamera() {
         words.clear()
+        code = null
         if (!hasCamera) {
             card.showMessage(R.string.fork_scan_need_camera, R.string.fork_scan_allow_camera, icon = false) {
                 runCatching { context.startActivity(Intent(context, ScanPermissionActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -249,14 +263,21 @@ class ScanView(context: Context) : FrameLayout(context) {
         val result = withContext(Dispatchers.Default) {
             runCatching {
                 val frame = image.use { upright(it) }
-                frame to Ocr.read(context, frame)
+                coroutineScope {
+                    val barcode = async { runCatching { Barcodes.read(frame) }.getOrNull() } // next to the text, on another core
+                    Triple(frame, Ocr.read(context, frame), barcode.await())
+                }
             }
         }
-        val (frame, found) = result.getOrNull() ?: return showMessage(R.string.fork_scan_failed)
-        if (found.isEmpty()) {
+        val (frame, read, barcode) = result.getOrNull() ?: return showMessage(R.string.fork_scan_failed)
+        val area = barcode?.area
+        val found = if (area == null) read else read.filterNot { area.contains(it.quad.centerX, it.quad.centerY) } // a code's pattern isn't text
+        if (found.isEmpty() && barcode == null) {
             frame.recycle()
             return showMessage(R.string.fork_scan_nothing)
         }
+        code = barcode?.text
+        barcode?.let { codeChip.text = Barcodes.label(it.text) }
         words.show(frame, found)
         setMode(Mode.WORDS)
     }
@@ -273,16 +294,23 @@ class ScanView(context: Context) : FrameLayout(context) {
         copy.setText(if (words.hasSelection) R.string.fork_scan_copy else R.string.fork_scan_copy_all)
     }
 
-    private fun onInsert() {
-        val text = words.text.takeIf { it.isNotEmpty() } ?: return
+    /** Insert and Copy take the selected words, all words, or the code when the photo has only a code. */
+    private val chosen get() = words.text.ifEmpty { code.orEmpty() }
+
+    private fun onInsert() = insertText(chosen)
+
+    private fun onCopy() = copyText(chosen)
+
+    private fun insertText(text: String) {
+        if (text.isEmpty()) return
         val listener = KeyboardSwitcher.getInstance().wrapperView?.keyboardActionListener ?: return
         val before = helium314.keyboard.fork.ai.ForkAi.inputConnection?.getTextBeforeCursor(1, 0)
         ForkPanels.close()
         listener.onTextInput(Ocr.spaced(before, text)) // through the keyboard, so a word being typed is finished, not replaced
     }
 
-    private fun onCopy() {
-        val text = words.text.takeIf { it.isNotEmpty() } ?: return
+    private fun copyText(text: String) {
+        if (text.isEmpty()) return
         context.getSystemService(ClipboardManager::class.java)
             .setPrimaryClip(ClipData.newPlainText(context.getString(R.string.scan_text), text))
         // Android 13 and up shows its own copy confirmation

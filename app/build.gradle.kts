@@ -127,6 +127,7 @@ dependencies {
 
     // fork: runs the Scan text OCR models; 1.4.x is plain TFLite, the 2.x line pulls in Play delivery and Guava
     implementation("com.google.ai.edge.litert:litert:1.4.2")
+    implementation("com.google.zxing:core:3.5.4") // fork: reads QR codes and barcodes in a Scan text photo
     implementation("androidx.camera:camera-camera2:1.6.2") // fork: the camera in the Scan text panel
     implementation("androidx.camera:camera-lifecycle:1.6.2") // fork: same
     implementation("androidx.camera:camera-view:1.6.2") // fork: same
