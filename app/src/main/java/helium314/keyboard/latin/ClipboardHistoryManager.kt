@@ -197,7 +197,7 @@ class ClipboardHistoryManager(
         if (!hasText && !hasImage) return null
         val timeStamp = ClipboardManagerCompat.getClipTimestamp(clipData)
         if (System.currentTimeMillis() - timeStamp > RECENT_TIME_MILLIS) return null
-        val content = helium314.keyboard.fork.ForkClipboard.chipText(clipItem.coerceToText(latinIME)) // fork: links without trackers
+        val content = helium314.keyboard.fork.ForkClipboard.chipText(clipItem.coerceToText(latinIME)) // fork: the code from a code message, links without trackers
 
         // create the view
         val binding = ClipboardSuggestionBinding.inflate(LayoutInflater.from(latinIME), parent, false)
