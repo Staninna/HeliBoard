@@ -41,6 +41,11 @@ object ForkClipboard {
         helium314.keyboard.fork.clipboard.ClipVault.attach(panel)
     }
 
+    /** What the clipboard chip offers for a copied [text]: just the code from a code message, or the text with clean links. */
+    @JvmStatic
+    fun chipText(text: CharSequence): CharSequence =
+        helium314.keyboard.fork.clipboard.OneTimeCode.find(text) ?: helium314.keyboard.fork.clipboard.CleanLinks.clean(text.toString())
+
     /** Gap between clip cards, -1 for upstream's. Read when a card is created. */
     @JvmStatic
     var itemGap = -1

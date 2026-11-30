@@ -1,0 +1,3 @@
+Scan text reads QR codes and barcodes with ZXing core (https://github.com/zxing/zxing),
+version 3.5.4, licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0

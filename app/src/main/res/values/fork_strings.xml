@@ -167,6 +167,7 @@
     <string name="fork_scan_retake">Retake</string>
     <string name="fork_scan_torch">Torch</string>
     <string name="fork_scan_copied">Copied</string>
+    <string name="fork_scan_code">Insert the code from the photo. Long press to copy it.</string>
 
     <!-- Locked clipboard history: clips past the retention time wait behind the fingerprint -->
     <!-- Setting below the clipboard history retention time -->
