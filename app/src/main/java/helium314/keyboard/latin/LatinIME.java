@@ -1347,6 +1347,8 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void setSuggestions(final SuggestedWords suggestedWords) {
+        // fork: the answer to a sum just typed goes over the predictions
+        if (helium314.keyboard.fork.MathsChip.showInstead(this, mSuggestionStripView, mInputLogic.mConnection.getTextBeforeCursor(64, 0), getCurrentInputEditorInfo())) { mInputLogic.setSuggestedWords(suggestedWords); return; }
         if (suggestedWords.isEmpty()) {
             // avoids showing clipboard suggestion when starting gesture typing
             // should be fine, as there will be another suggestion in a few ms
@@ -1400,6 +1402,7 @@ public class LatinIME extends InputMethodService implements
     public void setNeutralSuggestionStrip() {
         if (helium314.keyboard.fork.AutofillChips.showInstead(mSuggestionStripView)) return; // fork: keep autofill chips
         if (helium314.keyboard.fork.ScreenshotSuggestion.showInstead(mSuggestionStripView)) return; // fork: recent screenshot
+        if (helium314.keyboard.fork.MathsChip.showInstead(this, mSuggestionStripView, mInputLogic.mConnection.getTextBeforeCursor(64, 0), getCurrentInputEditorInfo())) return; // fork: answer to a sum
         final SettingsValues currentSettings = mSettings.getCurrent();
         if (tryShowClipboardSuggestion()) {
             // clipboard suggestion has been set
