@@ -35,6 +35,8 @@ public final class KeyPreviewChoreographer {
     // preview.
     private final HashMap<Key,KeyPreviewView> mShowingKeyPreviewViews = new HashMap<>();
 
+    private final helium314.keyboard.fork.KeySpring mForkSpring = new helium314.keyboard.fork.KeySpring(mFreeKeyPreviewViews); // fork: the letter bounces
+
     private final KeyPreviewDrawParams mParams;
 
     public KeyPreviewChoreographer(final KeyPreviewDrawParams params) {
@@ -72,8 +74,16 @@ public final class KeyPreviewChoreographer {
         // Dismiss preview
         mShowingKeyPreviewViews.remove(key);
         keyPreviewView.setTag(null);
+        mForkSpring.reset(keyPreviewView); // fork
         keyPreviewView.setVisibility(View.INVISIBLE);
         mFreeKeyPreviewViews.add(keyPreviewView);
+    }
+
+    /** fork: like dismissKeyPreview, but the letter shrinks back into its key unless that is switched off */
+    public void forkShrinkKeyPreview(final Key key) {
+        final KeyPreviewView keyPreviewView = mShowingKeyPreviewViews.get(key);
+        if (keyPreviewView != null && mForkSpring.shrink(keyPreviewView)) mShowingKeyPreviewViews.remove(key);
+        else dismissKeyPreview(key);
     }
 
     public void placeAndShowKeyPreview(final Key key, final KeyboardIconsSet iconsSet,
@@ -130,6 +140,7 @@ public final class KeyPreviewChoreographer {
     void showKeyPreview(final Key key, final KeyPreviewView keyPreviewView) {
         keyPreviewView.setVisibility(View.VISIBLE);
         mShowingKeyPreviewViews.put(key, keyPreviewView);
+        mForkSpring.pop(keyPreviewView); // fork
     }
 
 }

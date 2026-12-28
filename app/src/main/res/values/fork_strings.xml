@@ -27,6 +27,9 @@
     <string name="fork_kaomoji_displeasure">Annoyed</string>
     <string name="fork_kaomoji_surprise">Surprised</string>
     <string name="fork_resize_smaller">Smaller</string>
+    <!-- Setting below the key preview setting -->
+    <string name="fork_key_spring">Springy keys</string>
+    <string name="fork_key_spring_summary">The letter above a key bounces, and space, enter and shift glow when you let go. Follows Android\'s own switch for animations.</string>
     <string name="fork_resize_larger">Larger</string>
     <string name="fork_clipboard_empty">Text you copy shows up here.\nLong-press a clip to pin it.</string>
     <!-- Toolbar key that rewrites text with the local AI. Name must match ToolbarKey.REWRITE -->

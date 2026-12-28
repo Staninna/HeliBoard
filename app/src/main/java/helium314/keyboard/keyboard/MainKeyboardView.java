@@ -104,6 +104,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
     // Key preview
     private final KeyPreviewDrawParams mKeyPreviewDrawParams;
     private final KeyPreviewChoreographer mKeyPreviewChoreographer;
+    private final helium314.keyboard.fork.KeyGlow mForkGlow; // fork: space, enter and shift have no preview
 
     // More keys keyboard
     private final Paint mBackgroundDimAlphaPaint = new Paint(); // todo: not used at all
@@ -207,6 +208,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
         mainKeyboardViewAttr.recycle();
 
         mDrawingPreviewPlacerView = drawingPreviewPlacerView;
+        mForkGlow = new helium314.keyboard.fork.KeyGlow(drawingPreviewPlacerView); // fork
 
         final LayoutInflater inflater = LayoutInflater.from(getContext());
         mPopupKeysKeyboardContainer = inflater.inflate(popupKeysKeyboardLayoutId, null);
@@ -361,6 +363,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
     public void onKeyPressed(@NonNull final Key key, final boolean withPreview) {
         key.onPressed();
         invalidateKey(key);
+        mForkGlow.cancel(); // fork
 
         final Keyboard keyboard = getKeyboard();
         if (keyboard == null) {
@@ -395,12 +398,15 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
             } else {
                 dismissKeyPreviewWithoutDelay(key);
             }
+        } else if (withAnimation && getKeyboard() != null) { // fork: space, enter and shift glow
+            getLocationInWindow(mOriginCoords); // fork
+            mForkGlow.onReleased(key, mOriginCoords); // fork
         }
     }
 
     private void dismissKeyPreview(@NonNull final Key key) {
         if (isHardwareAccelerated()) {
-            mKeyPreviewChoreographer.dismissKeyPreview(key);
+            mKeyPreviewChoreographer.forkShrinkKeyPreview(key); // fork: shrinks into its key
         }
     }
 

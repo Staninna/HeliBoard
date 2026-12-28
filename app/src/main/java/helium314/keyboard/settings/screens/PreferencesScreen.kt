@@ -51,6 +51,7 @@ fun PreferencesScreen(
         Settings.PREF_SHOW_POPUP_HINTS,
         Settings.PREF_SHOW_TLD_POPUP_KEYS,
         Settings.PREF_POPUP_ON,
+        helium314.keyboard.fork.ForkSettings.PREF_KEY_SPRING, // fork
         if (AudioAndHapticFeedbackManager.getInstance().hasVibrator())
             Settings.PREF_VIBRATE_ON else null,
         if (prefs.getBoolean(Settings.PREF_VIBRATE_ON, Defaults.PREF_VIBRATE_ON))
@@ -117,6 +118,9 @@ fun createPreferencesSettings(context: Context) = listOf(
     Setting(context, Settings.PREF_POPUP_ON, R.string.popup_on_keypress) {
         SwitchPreference(it, Defaults.PREF_POPUP_ON) { KeyboardSwitcher.getInstance().reloadKeyboard() }
     },
+    Setting(context, helium314.keyboard.fork.ForkSettings.PREF_KEY_SPRING, R.string.fork_key_spring, R.string.fork_key_spring_summary) { // fork
+        SwitchPreference(it, helium314.keyboard.fork.ForkSettings.DEFAULT_KEY_SPRING) // fork
+    }, // fork
     Setting(context, Settings.PREF_VIBRATE_ON, R.string.vibrate_on_keypress) {
         SwitchPreference(it, Defaults.PREF_VIBRATE_ON)
     },

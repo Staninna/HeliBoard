@@ -7,6 +7,10 @@ object ForkSettings {
     const val PREF_VOICE_KEY = "fork_voice_key"
     const val DEFAULT_VOICE_KEY = true
 
+    /** The letter above a key bounces, and space, enter and shift glow for a moment. */
+    const val PREF_KEY_SPRING = "fork_key_spring"
+    const val DEFAULT_KEY_SPRING = true
+
     /** Offer the proofread chip after typing (only while paired with SmolChat Server). */
     const val PREF_PROOFREAD_CHIP = "fork_proofread_chip"
     const val DEFAULT_PROOFREAD_CHIP = true
