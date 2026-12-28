@@ -58,11 +58,8 @@ fun KeyboardScalePreference(
     if (defaults.size != 1.shl(dimensions.size))
         throw ArithmeticException("defaults size does not match with dimensions, expected ${1.shl(dimensions.size)}, got ${defaults.size}")
     var showDialog by remember { mutableStateOf(false) }
-    Preference(
-        name = name,
-        onClick = { showDialog = true },
-        // no description because it can easily take up too much space
-    )
+    // fork: the slider for how the phone is held now is in the page, the dialog has all of them
+    helium314.keyboard.fork.ui.ScaleSliderRow(name, baseKey, dimensions, defaults, range, description, onDone) { showDialog = true }
     if (showDialog)
         KeyboardScaleDialog(
             onDismissRequest = { showDialog = false },

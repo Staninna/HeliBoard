@@ -28,6 +28,7 @@ fun <T: Number> SliderPreference(
     range: ClosedFloatingPointRange<Float>,
     stepSize: Int? = null,
     onValueChanged: (Float?) -> Unit = { },
+    asks: Boolean = false, // fork: opens a window with an OK button, for a setting that deletes something
     onConfirmed: (T) -> Unit = { },
 ) {
     val ctx = LocalContext.current
@@ -39,6 +40,22 @@ fun <T: Number> SliderPreference(
         getPrefOfType(prefs, key, default)
     else throw IllegalArgumentException("only float and int are supported")
 
+    if (!asks) { // fork: the slider is in the page
+        val isInt = default is Int
+        helium314.keyboard.fork.ui.SliderRow(name, initialValue.toFloat(), default.toFloat(), range,
+            description = { description((if (isInt) it.toInt() else it) as T) },
+            onSave = {
+                onValueChanged(it)
+                prefs.edit { if (isInt) putInt(key, it.toInt()) else putFloat(key, it) }
+                onConfirmed((if (isInt) it.toInt() else it) as T)
+            },
+            onReset = { prefs.edit { remove(key) }; onConfirmed(default) },
+            modifier = modifier,
+            steps = stepSize?.let { ((range.endInclusive - range.start) / it - 1).toInt() } ?: 0,
+            whole = isInt,
+        )
+        return
+    }
     var showDialog by rememberSaveable { mutableStateOf(false) }
     Preference(
         name = name,

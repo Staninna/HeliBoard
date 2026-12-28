@@ -61,7 +61,7 @@ fun MainSettingsScreen(
                 Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding)),
                 verticalArrangement = Arrangement.spacedBy(ForkUi.ScreenPadding) // fork: rounded groups
             ) {
-                Spacer(Modifier)
+                helium314.keyboard.fork.ui.TryKeyboardCard() // fork: type here to try the keyboard
                 SettingsGroup({
                 Preference(
                     name = stringResource(R.string.language_and_layouts_title),

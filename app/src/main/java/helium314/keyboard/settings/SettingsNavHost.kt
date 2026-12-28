@@ -49,9 +49,9 @@ fun SettingsNavHost(
     val dir = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
     val target = SettingsDestination.navTarget.collectAsState()
 
-    // duration does not change when system setting changes, but that's rare enough to not care
-    val duration = (250 * getTransitionAnimationScale(LocalContext.current)).toInt()
-    val animation = tween<IntOffset>(durationMillis = duration)
+    // fork: pages move with the theme's spring, or not at all when the system has transitions off
+    val animation = if (getTransitionAnimationScale(LocalContext.current) == 0f) androidx.compose.animation.core.snap()
+        else androidx.compose.material3.MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
 
     fun goBack() {
         if (!navController.popBackStack()) onClickBack()

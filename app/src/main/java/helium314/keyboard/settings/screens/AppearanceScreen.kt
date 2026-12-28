@@ -98,7 +98,8 @@ fun AppearanceScreen(
     SearchSettingsScreen(
         onClickBack = onClickBack,
         title = stringResource(R.string.settings_screen_appearance),
-        settings = items
+        settings = items,
+        above = { helium314.keyboard.fork.ui.TryKeyboardCard(withTitle = false) }, // fork: see a change while you make it
     )
 }
 

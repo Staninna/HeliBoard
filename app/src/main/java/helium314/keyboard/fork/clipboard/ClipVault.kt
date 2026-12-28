@@ -316,6 +316,7 @@ object ClipVault {
                 else pluralStringResource(R.plurals.fork_clip_vault_days, it, it)
             },
             range = 0f..MAX_DAYS.toFloat(),
+            asks = true, // fewer days delete clips
         ) {
             remember(ctx)
             ClipboardDao.getInstance(ctx)?.clearOldClips(true)

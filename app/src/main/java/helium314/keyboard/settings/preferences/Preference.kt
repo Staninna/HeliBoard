@@ -2,7 +2,6 @@
 package helium314.keyboard.settings.preferences
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +29,7 @@ import helium314.keyboard.latin.R
 import helium314.keyboard.fork.ui.ForkUi
 import helium314.keyboard.fork.ui.GroupTitle
 import helium314.keyboard.fork.ui.SettingsIcon
+import helium314.keyboard.fork.ui.rowClickable
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.latin.utils.previewDark
 
@@ -55,7 +55,7 @@ fun Preference(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable { onClick() }
+            .rowClickable(onClick) // fork: the segment gets rounder while you press
             // fork: Expressive list item measures, icons in a tonal container
             .heightIn(min = 72.dp) // rows with and without a switch get the same height
             .padding(vertical = 12.dp, horizontal = ForkUi.RowPadding),

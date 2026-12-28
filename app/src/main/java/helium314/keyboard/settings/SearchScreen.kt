@@ -72,12 +72,14 @@ fun SearchSettingsScreen(
     onClickBack: () -> Unit,
     title: String,
     settings: List<Any?>,
+    above: (@Composable () -> Unit)? = null, // fork: stays in view above the settings
     content: @Composable (ColumnScope.() -> Unit)? = null // overrides settings if not null
 ) {
     SearchScreen(
         onClickBack = onClickBack,
-        title = { Text(title) },
+        title = { Text(title, fontWeight = androidx.compose.ui.text.font.FontWeight.Medium) }, // fork: emphasized title
         content = {
+            above?.invoke() // fork
             if (content != null) content()
             else {
                 Scaffold(

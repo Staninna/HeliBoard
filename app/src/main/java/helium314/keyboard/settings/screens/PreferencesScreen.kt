@@ -190,6 +190,7 @@ fun createPreferencesSettings(context: Context) = listOf(
                 else stringResource(R.string.abbreviation_unit_minutes, it.toString())
             },
             range = 1f..121f,
+            asks = true, // fork: a lower time deletes clips
         ) { ClipboardDao.getInstance(ctx)?.clearOldClips(true) }
     },
     helium314.keyboard.fork.clipboard.ClipVault.setting(context), // fork: older clips behind the fingerprint
@@ -213,6 +214,7 @@ fun createPreferencesSettings(context: Context) = listOf(
                 else stringResource(R.string.abbreviation_unit_mb, it.toString())
             },
             range = 1f..1001f,
+            asks = true, // fork: a lower size deletes files
         ) { ClipboardDao.getInstance(ctx)?.cleanupFiles(ctx.prefs()) }
     },
     Setting(context, Settings.PREF_VIBRATION_DURATION_SETTINGS, R.string.prefs_keypress_vibration_duration_settings) { setting ->

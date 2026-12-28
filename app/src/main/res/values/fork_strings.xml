@@ -35,6 +35,11 @@
     <string name="fork_key_spring">Springy keys</string>
     <string name="fork_key_spring_summary">The letter above a key bounces, and space, enter and shift glow when you let go. Follows Android\'s own switch for animations.</string>
     <string name="fork_resize_larger">Larger</string>
+    <!-- Card at the top of the settings with a text field to try the keyboard in -->
+    <string name="fork_try_title">Try your keyboard</string>
+    <string name="fork_try_hint">Type here</string>
+    <!-- Button next to a slider for landscape, opens the same setting for portrait; goes with "landscape" in strings.xml -->
+    <string name="fork_portrait">Portrait</string>
     <string name="fork_clipboard_empty">Text you copy shows up here.\nLong-press a clip to pin it.</string>
     <!-- Toolbar key that rewrites text with the local AI. Name must match ToolbarKey.REWRITE -->
     <string name="rewrite" tools:keep="@string/rewrite">Rewrite</string>
