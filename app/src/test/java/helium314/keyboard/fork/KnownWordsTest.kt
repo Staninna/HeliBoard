@@ -42,7 +42,7 @@ class KnownWordsTest {
     private val dutch = Locale.forLanguageTag("nl")
     private val english = Locale.ENGLISH
 
-    private val dutchWords = setOf("hoe", "nee", "ijs", "ijsje", "gezellig", "schoorsteenveger", "Nederland")
+    private val dutchWords = setOf("i", "hoe","nee", "ijs", "ijsje", "gezellig", "schoorsteenveger", "Nederland")
     private val englishWords = setOf("ill", "I", "I'll", "how", "need", "the", "kerfuffle", "in", "on", "Dutch")
     private val lookedUp = mutableListOf<String>()
 
@@ -113,6 +113,7 @@ class KnownWordsTest {
     @Test fun aLoneIStillGetsItsCapital() {
         assertEquals("I", afterSpace("i", suggestion("I", Int.MAX_VALUE, english)))
         assertEquals("I", afterSpace("i", suggestion("I", Int.MAX_VALUE, english), main = dutch, current = english))
+        assertEquals("i", afterSpace("i", suggestion("in", Int.MAX_VALUE, english)))
     }
 
     @Test fun aRareWordStays() {

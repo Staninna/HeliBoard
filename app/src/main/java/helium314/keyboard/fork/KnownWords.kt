@@ -16,9 +16,10 @@ object KnownWords {
      * [correction] is what upstream decided: may the word be corrected, and will it be. The dictionaries are asked
      * only when a correction is about to happen, so other words cost nothing. They are asked directly, because
      * a rare word can be missing from the suggestions.
+     * [replacement] is the word it would become. A lone "i" may become "I", the Dutch dictionary has it only as a letter.
      */
-    fun keep(typedWord: String, facilitator: DictionaryFacilitator, correction: Pair<Boolean, Boolean>): Pair<Boolean, Boolean> =
-        if (correction.second && isKnown(typedWord, facilitator)) false to false else correction
+    fun keep(typedWord: String, facilitator: DictionaryFacilitator, correction: Pair<Boolean, Boolean>, replacement: String?): Pair<Boolean, Boolean> =
+        if (correction.second && !(typedWord == "i" && replacement == "I") && isKnown(typedWord, facilitator)) false to false else correction
 
     /** Words added from the bar. The dictionary with your own words reloads in the background, these count right away. */
     private val justAdded = Collections.synchronizedSet(mutableSetOf<String>())
