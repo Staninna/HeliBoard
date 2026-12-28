@@ -20,6 +20,10 @@
     <string name="fork_resize_done">Done</string>
     <!-- Text in the search box at the top of the emoji panel -->
     <string name="fork_emoji_search">Search emoji</string>
+    <!-- Shown in place of the results when an emoji search finds nothing -->
+    <string name="fork_emoji_search_nothing">No emoji found</string>
+    <!-- Description of the button that empties the emoji search -->
+    <string name="fork_emoji_search_clear">Clear search</string>
     <!-- Kaomoji group names, matching the categories in assets/kaomoji/kaomoji.tsv -->
     <string name="fork_kaomoji_smile">Happy</string>
     <string name="fork_kaomoji_sadness">Sad</string>

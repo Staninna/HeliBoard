@@ -22,7 +22,7 @@ object ForkKeys {
 
     @JvmStatic
     fun onCodeInput(code: Int): Boolean {
-        if (helium314.keyboard.fork.online.GifSearch.onCode(code)) return true // the keys type the GIF search
+        if (SearchBar.onCode(code)) return true // the keys type a GIF or emoji search
         if (code != KeyCode.FORK_REWRITE) helium314.keyboard.fork.ai.ForkAi.onKey() // typing on ends undo and proofread offers
         when (code) {
             KeyCode.FORK_REWRITE -> helium314.keyboard.fork.ai.ForkAi.openRewrite()

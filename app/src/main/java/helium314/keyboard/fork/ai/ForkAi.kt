@@ -52,7 +52,7 @@ object ForkAi {
         clearChip()
         RewriteSession.onKeyboardHidden()
         helium314.keyboard.fork.ScreenshotSuggestion.onHidden()
-        helium314.keyboard.fork.online.GifSearch.end() // a search left open would swallow typing in the next field
+        helium314.keyboard.fork.SearchBar.end() // a search left open would swallow typing in the next field
     }
 
     /** Every key press: the user typed on, so undo and proofread are no longer offered. */

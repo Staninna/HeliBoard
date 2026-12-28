@@ -1554,6 +1554,7 @@ public class LatinIME extends InputMethodService implements
     }
 
     public void launchEmojiSearch() {
+        if (helium314.keyboard.fork.EmojiSearch.start(this)) return; // fork: the search opens in the keyboard and stays open
         Log.d(EmojiSearchActivityKt.TAG, "before activity launch");
         startActivity(new Intent().setClass(this, EmojiSearchActivity.class)
                           .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_MULTIPLE_TASK));

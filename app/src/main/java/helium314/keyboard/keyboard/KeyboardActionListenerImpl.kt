@@ -156,7 +156,7 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
     }
 
     override fun onTextInput(text: String?) {
-        if (helium314.keyboard.fork.online.GifSearch.onText(text)) return // fork: the keys type the GIF search
+        if (helium314.keyboard.fork.SearchBar.onText(text)) return // fork: the keys type a GIF or emoji search
         latinIME.onTextInput(text)
     }
 
@@ -170,12 +170,12 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         }
     }
 
-    // fork: no gesture typing into the app while the keys type the GIF search
-    override fun onStartBatchInput() { if (!helium314.keyboard.fork.online.GifSearch.isActive) latinIME.onStartBatchInput() }
+    // fork: no gesture typing into the app while the keys type a GIF or emoji search
+    override fun onStartBatchInput() { if (!helium314.keyboard.fork.SearchBar.isActive) latinIME.onStartBatchInput() }
 
-    override fun onUpdateBatchInput(batchPointers: InputPointers?) { if (!helium314.keyboard.fork.online.GifSearch.isActive) latinIME.onUpdateBatchInput(batchPointers) }
+    override fun onUpdateBatchInput(batchPointers: InputPointers?) { if (!helium314.keyboard.fork.SearchBar.isActive) latinIME.onUpdateBatchInput(batchPointers) }
 
-    override fun onEndBatchInput(batchPointers: InputPointers?) { if (!helium314.keyboard.fork.online.GifSearch.isActive) latinIME.onEndBatchInput(batchPointers) }
+    override fun onEndBatchInput(batchPointers: InputPointers?) { if (!helium314.keyboard.fork.SearchBar.isActive) latinIME.onEndBatchInput(batchPointers) }
 
     override fun onCancelBatchInput() = latinIME.onCancelBatchInput()
 
