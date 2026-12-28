@@ -1534,6 +1534,8 @@ public class LatinIME extends InputMethodService implements
         return mClipboardHistoryManager;
     }
 
+    public InputLogic forkInputLogic() { return mInputLogic; } // fork: adding a word from the bar looks at the text and the dictionaries
+
     public void launchSettings() {
         mInputLogic.commitTyped(mSettings.getCurrent(), LastComposedWord.NOT_A_SEPARATOR);
         requestHideSelf(0);

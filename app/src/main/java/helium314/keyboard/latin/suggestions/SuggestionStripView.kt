@@ -388,6 +388,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     @SuppressLint("ClickableViewAccessibility") // no need for View#performClick, we only return false mostly anyway
     private fun onLongClickSuggestion(wordView: TextView): Boolean {
+        // fork: a plus on a word you typed that no dictionary has
+        if (helium314.keyboard.fork.TeachWord.offer(wordView, suggestedWords, listener) { removeSuggestion(wordView) }) { showMoreSuggestions(); return true }
         var showIcon = true
         if (wordView.tag is Int) {
             val index = wordView.tag as Int

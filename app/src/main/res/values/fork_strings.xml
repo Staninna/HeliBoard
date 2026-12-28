@@ -30,6 +30,11 @@
     <string name="fork_kaomoji_sweat">Awkward</string>
     <string name="fork_kaomoji_displeasure">Annoyed</string>
     <string name="fork_kaomoji_surprise">Surprised</string>
+    <!-- Description of the plus next to a typed word in the suggestion bar; %s is the word -->
+    <string name="fork_word_add">Add \"%s\" to your dictionary</string>
+    <!-- Message after adding a typed word from the suggestion bar; %s is the word -->
+    <string name="fork_word_added">Added \"%s\". It won\'t be corrected any more.</string>
+    <string name="fork_word_not_added">Couldn\'t add \"%s\" to your dictionary.</string>
     <string name="fork_resize_smaller">Smaller</string>
     <!-- Setting below the key preview setting -->
     <string name="fork_key_spring">Springy keys</string>

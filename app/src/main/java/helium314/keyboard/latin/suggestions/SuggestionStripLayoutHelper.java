@@ -221,7 +221,8 @@ final class SuggestionStripLayoutHelper {
     private int getPositionInSuggestionStrip(int indexInSuggestedWords, SuggestedWords suggestedWords) {
         SettingsValues settingsValues = Settings.getValues();
         boolean shouldOmitTypedWord = shouldOmitTypedWord(suggestedWords.getInputStyle(),
-                settingsValues.mGestureFloatingPreviewTextEnabled, true);
+                settingsValues.mGestureFloatingPreviewTextEnabled,
+                !helium314.keyboard.fork.TeachWord.standsAlone(suggestedWords)); // fork: show the typed word when there is no other, hold it to add it
         return getPositionInSuggestionStrip(indexInSuggestedWords, suggestedWords.getWillAutoCorrect(),
                 shouldOmitTypedWord, mCenterPositionInStrip, mTypedWordPositionWhenAutocorrect);
     }

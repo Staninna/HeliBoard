@@ -108,6 +108,7 @@ public final class InputLogic {
         mDictionaryFacilitator = facilitator;
         mSuggest = new Suggest(mDictionaryFacilitator);
     }
+    public DictionaryFacilitator forkDictionaryFacilitator() { return mDictionaryFacilitator; } // fork: the bar asks whether a word is known
 
     public LastComposedWord mLastComposedWord = LastComposedWord.NOT_A_COMPOSED_WORD;
     // This has package visibility so it can be accessed from InputLogicHandler.
