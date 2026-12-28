@@ -72,7 +72,7 @@ public final class StringUtils {
         }
         // Please refer to the comment below in
         // {@link #capitalizeFirstAndDowncaseRest(String,Locale)} as this has the same shortcomings
-        final int cutoff = s.offsetByCodePoints(0, 1);
+        final int cutoff = helium314.keyboard.fork.DutchCapitals.firstLetterLength(s, locale); // fork: the Dutch ij is one letter
         return s.substring(0, cutoff).toUpperCase(getLocaleUsedForToTitleCase(locale))
                 + s.substring(cutoff);
     }
@@ -90,7 +90,7 @@ public final class StringUtils {
         // written as two separate code points. They are two different characters but both should
         // be capitalized as "IJ" as if they were a single letter in most words (not all). If the
         // unicode char for the ligature is used however, it works.
-        final int cutoff = s.offsetByCodePoints(0, 1);
+        final int cutoff = helium314.keyboard.fork.DutchCapitals.firstLetterLength(s, locale); // fork: the Dutch ij is one letter
         return s.substring(0, cutoff).toUpperCase(getLocaleUsedForToTitleCase(locale))
                 + s.substring(cutoff).toLowerCase(locale);
     }
@@ -189,6 +189,7 @@ public final class StringUtils {
     public static int getCapitalizationType(@NonNull final String text) {
         // If the first char is not uppercase, then the word is either all lower case or
         // camel case, and in either case we return CAPITALIZE_NONE.
+        if (helium314.keyboard.fork.DutchCapitals.isCapitalized(text)) return CAPITALIZE_FIRST; // fork: IJs is ijs with a capital, not a typo
         final int len = text.length();
         int index = 0;
         for (; index < len; index = text.offsetByCodePoints(index, 1)) {

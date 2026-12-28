@@ -107,6 +107,7 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
 
         capitalizeAndAddTrailingSingleQuotes(suggestionsContainer, capsMode, trailingSingleQuotesCount, mDictionaryFacilitator.mainLocale)
         val capitalizedTypedWord = capitalize(typedWordString, capsMode, mDictionaryFacilitator.mainLocale)
+            .let { helium314.keyboard.fork.DutchCapitals.typedWord(typedWordString, it, capsMode, wordComposer.isResumed, suggestionResults) } // fork: IJs, not Ijs
 
         // store the original SuggestedWordInfo for typed word, as it will be removed
         // we may want to re-add it in case auto-correction happens, so that the original word can at least be selected
@@ -507,6 +508,7 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             // instead we determine mode from the typed word (that's how it was done for a long time, todo: maybe adjust if necessary?)
             if (wordComposer.isAllUpperCase && !wordComposer.isResumed) return CapsMode.MANUAL_LOCKED
             if (wordComposer.isOrWillBeOnlyFirstCharCapitalized) return CapsMode.MANUAL
+            if (helium314.keyboard.fork.DutchCapitals.isCapitalized(wordComposer.typedWord)) return CapsMode.MANUAL // fork: IJs has one capital letter, the IJ
             return CapsMode.OFF
         }
 

@@ -1143,6 +1143,12 @@ public final class InputLogic {
         }
         // isComposingWord() may have changed since we stored wasComposing
         if (mWordComposer.isComposingWord()) {
+            final String forkSmallWord = helium314.keyboard.fork.DutchCapitals.smallShortenedWord(codePoint, mWordComposer, mConnection, settingsValues); // fork: 's Avonds, not 'S avonds
+            if (forkSmallWord != null) { // fork
+                handler.cancelUpdateSuggestionStrip(); // fork
+                commitChosenWord(settingsValues, forkSmallWord, null, LastComposedWord.COMMIT_TYPE_DECIDED_WORD, StringUtils.newSingleCodePointString(codePoint)); // fork
+                inputTransaction.setDidAutoCorrect(); // fork: backspace brings the typed letter back
+            } else // fork
             if (settingsValues.mAutoCorrectEnabled && ! isInlineEmojiSearchAction()) {
                 final String separator = shouldAvoidSendingCode ? LastComposedWord.NOT_A_SEPARATOR
                         : StringUtils.newSingleCodePointString(codePoint);

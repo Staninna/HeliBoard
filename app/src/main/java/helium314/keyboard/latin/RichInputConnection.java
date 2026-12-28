@@ -459,6 +459,8 @@ public final class RichInputConnection implements PrivateCommandPerformer {
         // never blocks or initiates IPC.
         // TODO: don't call #toString() here. Instead, all accesses to
         //  mCommittedTextBeforeComposingText should be done on the main thread.
+        final String forkText = helium314.keyboard.fork.DutchCapitals.textBeforeShortenedWord(mCommittedTextBeforeComposingText, hasSpaceBefore); // fork: the capital of 's Avonds
+        if (forkText != null) return CapsModeUtils.getCapsMode(forkText, inputType, spacingAndPunctuations, false); // fork
         return CapsModeUtils.getCapsMode(mCommittedTextBeforeComposingText.toString(), inputType,
                 spacingAndPunctuations, hasSpaceBefore);
     }

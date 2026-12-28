@@ -105,6 +105,7 @@ fun CharSequence.isValidNumber(): Boolean {
 fun String.decapitalize(locale: Locale): String {
     val firstCp = codePointAt(0)
     if (isEmpty() || !Character.isUpperCase(firstCp)) return this
+    helium314.keyboard.fork.DutchCapitals.decapitalize(this)?.let { return it } // fork: IJs to ijs
     if (firstCp < 0xffff)
         return replaceFirstChar { it.lowercase(locale) }
     // this doesn't consider locale, while String.lowercase would
