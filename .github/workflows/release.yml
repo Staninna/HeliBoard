@@ -67,7 +67,9 @@ jobs:
     env:
       JAVA_VERSION: ${{ vars.RELEASE_JAVA_VERSION || '21' }}
       # Only the app module; tools/make-emoji-keys is a dev tool, not part of the APK.
-      GRADLE_TASKS: ${{ vars.RELEASE_GRADLE_TASKS || ':app:assembleRelease' }}
+      # A failing unit test stops the release. The runTests variant leaves out the seven tests that fail
+      # by design, and AGP only gives it a test task with this property.
+      GRADLE_TASKS: ${{ vars.RELEASE_GRADLE_TASKS || '-Pandroid.onlyEnableUnitTestForTheTestedBuildType=false :app:testRunTestsUnitTest :app:assembleRelease' }}
       # Upstream names the output HeliBoard_<versionName>-release.apk (app/build.gradle.kts).
       APK_GLOB: ${{ vars.RELEASE_APK_GLOB || 'app/build/outputs/apk/release/*.apk' }}
 

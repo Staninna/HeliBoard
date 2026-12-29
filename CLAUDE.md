@@ -14,11 +14,11 @@ ground rules below are enough to work safely.
 - Install mode: replace. The fork keeps upstream's application ID `helium314.keyboard` and the name
   "HeliBoard".
 - Release build: `:app:assembleRelease`, JDK 21, NDK 28 (pinned in `app/build.gradle.kts`). Unit
-  tests: `./gradlew testDebugUnitTest`. AGP only creates unit test tasks for the debug build type,
-  so the `testRunTestsUnitTest` that upstream's CI calls no longer exists. Seven tests fail in the
-  debug variant by design. Each one returns early only when `BUILD_TYPE == "runTests"`: the
-  `*Fails` tests in CharacterIteratorTest, InputLogicTest and StringUtilsTest, and XLinkTest,
-  which calls live Codeberg URLs. Any other failure is real.
+  tests: `CI=1 ./gradlew -Pandroid.onlyEnableUnitTestForTheTestedBuildType=false
+  :app:testRunTestsUnitTest`, as the release does. Every failure is real there. The property makes
+  AGP create that task, and `CI` leaves out XLinkTest, which calls live websites. In
+  `testDebugUnitTest` the `*Fails` tests in CharacterIteratorTest, InputLogicTest and
+  StringUtilsTest fail by design.
   `.github/workflows/release.yml` is the only release path. Upstream's other workflows are manual
   or PR-only.
 - Local builds on the laptop: the system JDK 21 has no `javac`. Use Gradle's cached JetBrains JDK

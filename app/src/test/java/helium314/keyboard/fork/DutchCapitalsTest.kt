@@ -8,53 +8,56 @@ import helium314.keyboard.ShadowInputMethodManager2
 import helium314.keyboard.ShadowInputMethodService
 import helium314.keyboard.ShadowLocaleManagerCompat
 import helium314.keyboard.event.Event
-import helium314.keyboard.keyboard.KeyboardSwitcher
-import helium314.keyboard.keyboard.MainKeyboardView
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
 import helium314.keyboard.latin.CapsMode
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.ShadowFacilitator2
+import helium314.keyboard.latin.ShadowHandler
+import helium314.keyboard.latin.ShadowKeyboardSwitcher
 import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.common.StringUtils
 import helium314.keyboard.latin.common.decapitalize
+import helium314.keyboard.latin.currentScript
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.utils.ScriptUtils
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.prefs
 import org.junit.runner.RunWith
-import org.mockito.Mockito
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.Implementation
-import org.robolectric.annotation.Implements
 import java.util.Locale
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** no views, and shift follows the text */
-@Implements(KeyboardSwitcher::class)
-class ShadowAutoCapsSwitcher {
-    @Implementation fun getMainKeyboardView(): MainKeyboardView = Mockito.mock(MainKeyboardView::class.java)
-    @Implementation fun setKeyboard(keyboardId: Int, toggleState: KeyboardSwitcher.KeyboardSwitchState) = Unit
-    @Implementation fun setOneHandedModeEnabled(enabled: Boolean, force: Boolean) = Unit
-    @Implementation fun getCurrentKeyboardScript() = ScriptUtils.SCRIPT_LATIN
-    @Implementation fun getKeyboardCapsMode() = CapsMode.AUTO
-}
-
+// The same shadows as InputLogicTest: the two share a sandbox, and whichever runs first decides which
+// shadows the objects that live on in it (KeyboardSwitcher, Android's queue for settings) have.
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [
     ShadowLocaleManagerCompat::class,
     ShadowInputMethodManager2::class,
     ShadowInputMethodService::class,
-    ShadowAutoCapsSwitcher::class,
+    ShadowKeyboardSwitcher::class,
+    ShadowHandler::class,
     ShadowFacilitator2::class,
     ShadowNoNativeDictionaries::class,
 ])
 class DutchCapitalsTest {
     private val dutch = Locale.forLanguageTag("nl")
     private val latinIME = Robolectric.setupService(LatinIME::class.java)
+
+    /** shift follows the text */
+    @BeforeTest fun capitals() {
+        ShadowKeyboardSwitcher.capsMode = CapsMode.AUTO
+        currentScript = ScriptUtils.SCRIPT_LATIN
+    }
+
+    @AfterTest fun noCapitals() {
+        ShadowKeyboardSwitcher.capsMode = CapsMode.OFF
+    }
 
     private fun startTyping(text: String, languages: String) {
         ShadowInputMethodService.reset()

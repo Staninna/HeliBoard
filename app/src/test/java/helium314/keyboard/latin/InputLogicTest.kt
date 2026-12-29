@@ -931,7 +931,7 @@ class InputLogicTest {
 
 }
 
-private var currentScript = ScriptUtils.SCRIPT_LATIN
+internal var currentScript = ScriptUtils.SCRIPT_LATIN // fork: DutchCapitalsTest sets it too
 private val messages = mutableListOf<Message>() // for latinIME / ShadowInputMethodService
 private val delayedMessages = mutableListOf<Message>() // for latinIME / ShadowInputMethodService
 
@@ -966,6 +966,12 @@ class ShadowKeyboardSwitcher {
     fun setOneHandedModeEnabled(enabled: Boolean, force: Boolean) = Unit
     @Implementation
     fun getCurrentKeyboardScript() = currentScript
+    // fork: DutchCapitalsTest types with capitals
+    @Implementation
+    fun getKeyboardCapsMode() = capsMode
+    companion object {
+        var capsMode = CapsMode.OFF
+    }
 }
 
 @Implements(DictionaryFacilitatorImpl::class)

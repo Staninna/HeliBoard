@@ -58,7 +58,7 @@ $stackTrace
 Last log:
 ${Log.getLog(100).joinToString("\n")}
 """)
-        defaultUncaughtExceptionHandler!!.uncaughtException(t, e)
+        defaultUncaughtExceptionHandler?.uncaughtException(t, e) // fork: a unit test has no other handler, and a throw here hangs it
     }
 
     private fun writeCrashReportToFile(text: String) {
